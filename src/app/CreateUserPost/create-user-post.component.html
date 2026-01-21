@@ -1,0 +1,54 @@
+<h2>Create First Post – New User</h2>
+
+<form (ngSubmit)="submit()" #form="ngForm">
+
+  <fieldset>
+    <legend>User Details</legend>
+
+    <input
+      type="text"
+      placeholder="First Name"
+      [(ngModel)]="user.firstName"
+      name="firstName"
+      required />
+
+    <input
+      type="text"
+      placeholder="Last Name"
+      [(ngModel)]="user.lastName"
+      name="lastName"
+      required />
+
+    <input
+      type="number"
+      placeholder="Age"
+      [(ngModel)]="user.age"
+      name="age"
+      required />
+  </fieldset>
+
+  <fieldset>
+    <legend>Post Details</legend>
+
+    <input
+      type="text"
+      placeholder="Post Title"
+      [(ngModel)]="post.title"
+      name="title"
+      required />
+
+    <textarea
+      placeholder="Post Body"
+      [(ngModel)]="post.body"
+      name="body"
+      required>
+    </textarea>
+  </fieldset>
+
+  <button type="submit" [disabled]="form.invalid || isLoading">
+    Create User & Post
+  </button>
+
+</form>
+
+<p *ngIf="status">{{ status }}</p>
